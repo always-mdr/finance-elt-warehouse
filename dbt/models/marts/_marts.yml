@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: dim_dates
+    description: "Calendar dimension table."
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_assets
+    description: "Asset reference dimension table."
+    columns:
+      - name: ticker
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_daily_prices
+    description: "Fact table of daily asset prices, returns, moving averages, and rolling 30d volatility (grain: price_date + ticker)."
+    columns:
+      - name: daily_price_id
+        tests:
+          - unique
+          - not_null
+      - name: price_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dates')
+              field: date_day
+      - name: ticker
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_assets')
+              field: ticker
+      - name: close_price_usd
+        tests:
+          - not_null
+
+  - name: fct_portfolio_daily
+    description: "Fact table of daily portfolio valuation, cost basis, unrealized P&L, and multi-currency values (grain: valuation_date + ticker)."
+    columns:
+      - name: portfolio_daily_id
+        tests:
+          - unique
+          - not_null
+      - name: valuation_date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dates')
+              field: date_day
+      - name: ticker
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_assets')
+              field: ticker
+      - name: market_value_usd
+        tests:
+          - not_null
+      - name: market_value_inr
+        tests:
+          - not_null
+      - name: market_value_eur
+        tests:
+          - not_null
+      - name: market_value_gbp
+        tests:
+          - not_null

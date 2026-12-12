@@ -1,0 +1,57 @@
+version: 2
+
+seeds:
+  - name: asset_metadata
+    description: "Reference metadata for tracked stocks and ETFs."
+    columns:
+      - name: ticker
+        tests:
+          - unique
+          - not_null
+      - name: asset_name
+        tests:
+          - not_null
+      - name: asset_class
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ETF', 'Equity']
+      - name: quote_currency
+        tests:
+          - not_null
+
+  - name: portfolio_transactions
+    description: "Mock personal portfolio buy/sell trade ledger."
+    config:
+      column_types:
+        transaction_id: text
+        trade_date: date
+        ticker: text
+        side: text
+        quantity: numeric(18,6)
+        trade_price_usd: numeric(18,6)
+        account: text
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
+      - name: ticker
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['VOO', 'AAPL', 'MSFT', 'GLD']
+      - name: side
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['BUY', 'SELL']
+      - name: quantity
+        tests:
+          - not_null
+      - name: trade_price_usd
+        tests:
+          - not_null

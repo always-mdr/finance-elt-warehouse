@@ -1,0 +1,5 @@
+ticker,asset_name,asset_class,sector,quote_currency
+VOO,Vanguard S&P 500 ETF,ETF,Broad Equity,USD
+AAPL,Apple Inc.,Equity,Technology,USD
+MSFT,Microsoft Corporation,Equity,Technology,USD
+GLD,SPDR Gold Shares,ETF,Commodities,USD

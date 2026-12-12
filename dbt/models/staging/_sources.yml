@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw tables populated idempotently by Python ingestion scripts."
+    tables:
+      - name: market_prices
+        description: "Daily OHLCV prices fetched from yfinance."
+      - name: fx_rates
+        description: "Daily FX exchange rates fetched from Frankfurter API."

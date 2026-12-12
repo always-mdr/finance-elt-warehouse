@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_date_spine
+    description: "Continuous daily calendar spine covering all market price dates."
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: int_prices_filled
+    description: "Daily asset prices forward-filled across weekends and market holidays."
+    columns:
+      - name: price_day_id
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        tests:
+          - not_null
+      - name: ticker
+        tests:
+          - not_null
+      - name: close_price_filled
+        tests:
+          - not_null
+
+  - name: int_fx_filled
+    description: "Daily USD FX rates forward-filled across weekends and ECB holidays."
+    columns:
+      - name: fx_day_id
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        tests:
+          - not_null
+      - name: quote_currency
+        tests:
+          - not_null
+      - name: exchange_rate_filled
+        tests:
+          - not_null
+
+  - name: int_daily_positions
+    description: "Running daily share balance and weighted-average cost basis per ticker."
+    columns:
+      - name: position_day_id
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        tests:
+          - not_null
+      - name: ticker
+        tests:
+          - not_null
+      - name: shares_held
+        tests:
+          - not_null

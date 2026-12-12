@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_market_prices
+    description: "Cleaned daily OHLCV market prices."
+    columns:
+      - name: price_date
+        tests:
+          - not_null
+      - name: ticker
+        tests:
+          - not_null
+      - name: close_price
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - not_null
+
+  - name: stg_fx_rates
+    description: "Cleaned daily FX exchange rates."
+    columns:
+      - name: rate_date
+        tests:
+          - not_null
+      - name: base_currency
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['USD']
+      - name: quote_currency
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['EUR', 'INR', 'GBP']
+      - name: exchange_rate
+        tests:
+          - not_null
+
+  - name: stg_transactions
+    description: "Cleaned portfolio trades with signed quantity and gross USD value."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
+      - name: ticker
+        tests:
+          - not_null
+      - name: side
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['BUY', 'SELL']
+
+  - name: stg_assets
+    description: "Cleaned asset reference dimension staging view."
+    columns:
+      - name: ticker
+        tests:
+          - unique
+          - not_null
