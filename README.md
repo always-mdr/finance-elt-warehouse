@@ -2,6 +2,9 @@
 
 A Docker-first Batch ELT and Dimensional Modeling data engineering project using **Python**, **PostgreSQL 16**, **Adminer**, and **dbt Core**.
 
+## Documentation
+- **[Full Technical Design & Step-by-Step Execution Playbook](docs/PROJECT_DOCUMENTATION.md)** — Complete architecture, ADRs, Star Schema & Data Dictionary, zero-to-live build instructions, verified outputs, troubleshooting runbook, and AWS S3 + Snowflake migration blueprint.
+
 ## Architecture
 
 ```text
